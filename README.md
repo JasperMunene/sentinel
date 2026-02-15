@@ -21,27 +21,38 @@ Manual incident response is often too slow. When a payment gateway times out or 
 
 Sentinel follows a decoupled, event-driven architecture designed for reliability and scalability.
 
-```mermaid
-graph TD
-    subgraph "Log Sources"
-        A[CloudWatch Logs]
-        B[Payment Simulator]
-    end
-
-    subgraph "Sentinel Backend (FastAPI)"
-        C(Log Collector) --> D{Incident Analyzer}
-        D --> E((Remediation Engine))
-        E --> F[Notifier]
-    end
-
-    subgraph "Persistence & UI"
-        D --> G[(DynamoDB)]
-        E --> G
-        G --> H[Next.js Dashboard]
-    end
-
-    A --> C
-    B --> C
+```ascii
++-------------------+       +-------------------+
+|  CloudWatch Logs  |       | Payment Simulator |
++-------------------+       +-------------------+
+          |                           |
+          v                           v
++---------------------------------------------------+
+|              Sentinel Backend (FastAPI)           |
+|                                                   |
+|  +---------------+      +----------------------+  |
+|  | Log Collector | ---> |   Incident Analyzer  |  |
+|  +---------------+      +----------+-----------+  |
+|                                    |              |
+|                                    v              |
+|                         +----------------------+  |
+|                         |  Remediation Engine  |  |
+|                         +----------+-----------+  |
+|                                    |              |
+|                                    v              |
+|                         +----------------------+  |
+|                         |       Notifier       |  |
+|                         +----------------------+  |
++------------------------------------+--------------+
+                                     |
+                                     v
++---------------------------------------------------+
+|               Persistence & Dashboard             |
+|                                                   |
+|  +---------------+      +----------------------+  |
+|  |    DynamoDB   | <--- |   Next.js Frontend   |  |
+|  +---------------+      +----------------------+  |
++---------------------------------------------------+
 ```
 
 ---
