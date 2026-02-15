@@ -1,0 +1,27 @@
+# General
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# Node.js
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+.npm/
+
+# Sentinel Specific
+server/test_simulation.py
+server/debug_*.py
